@@ -10,7 +10,8 @@ export const Route = createFileRoute("/about")({
       { title: "About — Itihasayan" },
       {
         name: "description",
-        content: "Why Itihasayan exists, and the story behind India's greatest stories.",
+        content:
+          "Why Itihasayan exists, and the story behind India's greatest stories.",
       },
     ],
   }),
@@ -27,19 +28,23 @@ function AboutPage() {
         </div>
 
         <div className="relative mx-auto max-w-3xl px-6 text-center">
-          <p className="text-xs uppercase tracking-[0.4em] text-gold/80">Our story</p>
+          <p className="text-xs uppercase tracking-[0.4em] text-gold/80">
+            Our story
+          </p>
           <h1 className="mt-5 font-display text-5xl italic leading-tight text-ivory sm:text-6xl">
             Why <span className="text-gradient-gold">Itihasayan</span> exists.
           </h1>
 
           <p className="mt-8 text-lg leading-relaxed text-ivory/80">
-            India's epics carry five thousand years of stories — and most of us only know ten lines of
-            them. Itihasayan exists to change that: one story, one verse, one forgotten legend at a
-            time, told the way they deserve to be.
+            India's epics carry five thousand years of stories — and most of us
+            only know ten lines of them. Itihasayan exists to change that: one
+            story, one verse, one forgotten legend at a time, told the way they
+            deserve to be.
           </p>
           <p className="mt-6 text-lg leading-relaxed text-ivory/80">
-            No lectures. No jargon. Just the Ramayana, the Mahabharata, and the countless lesser-known
-            tales of Bharat — reimagined for a generation that grew up on reels, not recitations.
+            No lectures. No jargon. Just the Ramayana, the Mahabharata, and the
+            countless lesser-known tales of Bharat — reimagined for a generation
+            that grew up on reels, not recitations.
           </p>
 
           <div className="mt-12 flex flex-wrap items-center justify-center gap-4">

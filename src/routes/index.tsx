@@ -15,7 +15,10 @@ export const Route = createFileRoute("/")({
         content:
           "Epics, mythology and ancient wisdom of Bharat. Ramayana, Mahabharata and the legends history class never told you.",
       },
-      { property: "og:title", content: "Itihasayan — Stories that shaped Bharat" },
+      {
+        property: "og:title",
+        content: "Itihasayan — Stories that shaped Bharat",
+      },
       { property: "og:description", content: "India's Greatest Story Begins." },
     ],
   }),
@@ -46,8 +49,12 @@ function Hero() {
         </p>
 
         <p className="mt-8 max-w-2xl text-balance text-lg text-ivory/80 sm:text-xl">
-          The Mahabharata has <span className="text-saffron font-medium">1.8 million words</span>. Most people
-          know ten lines. <span className="text-gold italic font-display text-2xl">Let's fix that.</span>
+          The Mahabharata has{" "}
+          <span className="text-saffron font-medium">1.8 million words</span>.
+          Most people know ten lines.{" "}
+          <span className="text-gold italic font-display text-2xl">
+            Let's fix that.
+          </span>
         </p>
 
         <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
@@ -66,7 +73,9 @@ function Hero() {
           <span className="transition group-hover:translate-x-1">→</span>
         </a>
 
-        <p className="mt-6 text-xs text-ivory/40">5,000 years of stories. One thread at a time.</p>
+        <p className="mt-6 text-xs text-ivory/40">
+          5,000 years of stories. One thread at a time.
+        </p>
       </div>
     </section>
   );
@@ -101,7 +110,9 @@ function Hook() {
           eyebrow="Did you know?"
           title={
             <>
-              History class <span className="text-saffron not-italic">never</span> told you this.
+              History class{" "}
+              <span className="text-saffron not-italic">never</span> told you
+              this.
             </>
           }
         />
@@ -115,9 +126,15 @@ function Hook() {
             >
               <div className="absolute inset-x-0 top-0 h-px bg-gradient-gold opacity-70" />
               <div className="text-3xl">{c.icon}</div>
-              <div className="mt-6 font-display text-5xl italic text-gradient-gold">{c.stat}</div>
-              <h3 className="mt-3 font-display text-2xl italic text-ivory">{c.title}</h3>
-              <p className="mt-4 text-sm leading-relaxed text-ivory/70">{c.body}</p>
+              <div className="mt-6 font-display text-5xl italic text-gradient-gold">
+                {c.stat}
+              </div>
+              <h3 className="mt-3 font-display text-2xl italic text-ivory">
+                {c.title}
+              </h3>
+              <p className="mt-4 text-sm leading-relaxed text-ivory/70">
+                {c.body}
+              </p>
               <p className="mt-6 text-xs uppercase tracking-[0.25em] text-saffron/90 transition group-hover:text-saffron">
                 → Discover more
               </p>
@@ -139,10 +156,26 @@ function Hook() {
 }
 
 const audience = [
-  { icon: "🧒", title: "Kids", body: "Stories more exciting than any cartoon. Promise." },
-  { icon: "🎧", title: "Teenagers", body: "Reels can wait. These plots are wilder." },
-  { icon: "📖", title: "Devotees", body: "Go deeper into the stories you already love." },
-  { icon: "🌍", title: "The Curious", body: "You don't have to be Hindu to be fascinated." },
+  {
+    icon: "🧒",
+    title: "Kids",
+    body: "Stories more exciting than any cartoon. Promise.",
+  },
+  {
+    icon: "🎧",
+    title: "Teenagers",
+    body: "Reels can wait. These plots are wilder.",
+  },
+  {
+    icon: "📖",
+    title: "Devotees",
+    body: "Go deeper into the stories you already love.",
+  },
+  {
+    icon: "🌍",
+    title: "The Curious",
+    body: "You don't have to be Hindu to be fascinated.",
+  },
 ];
 
 function Audience() {
@@ -166,8 +199,12 @@ function Audience() {
               style={{ transitionDelay: `${i * 70}ms` }}
             >
               <div className="text-4xl">{a.icon}</div>
-              <h3 className="mt-5 font-display text-2xl italic text-ivory">{a.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ivory/70">{a.body}</p>
+              <h3 className="mt-5 font-display text-2xl italic text-ivory">
+                {a.title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-ivory/70">
+                {a.body}
+              </p>
             </div>
           ))}
         </div>
@@ -185,13 +222,15 @@ function WisdomTeaser() {
           title={
             <>
               They said it thousands of years ago.{" "}
-              <span className="text-saffron not-italic italic">Still hits.</span>
+              <span className="text-saffron not-italic italic">
+                Still hits.
+              </span>
             </>
           }
         />
         <p className="mt-6 text-ivory/70">
-          From the Mahabharata's deepest verses to the Bhagavad Gita's sharpest lines — explore the sayings
-          that have outlived empires.
+          From the Mahabharata's deepest verses to the Bhagavad Gita's sharpest
+          lines — explore the sayings that have outlived empires.
         </p>
         <Link
           to="/wisdom"
@@ -213,11 +252,15 @@ function OneWordPrompt() {
   return (
     <section className="relative py-16 sm:py-24">
       <div className="mx-auto max-w-2xl px-6 text-center">
-        <p className="text-xs uppercase tracking-[0.35em] text-gold/80">A quick question</p>
+        <p className="text-xs uppercase tracking-[0.35em] text-gold/80">
+          A quick question
+        </p>
         <h2 className="mt-5 font-display text-3xl italic leading-tight text-ivory sm:text-4xl">
           What do you already know about our epics?
         </h2>
-        <p className="mt-4 text-sm uppercase tracking-[0.3em] text-saffron/90">One word</p>
+        <p className="mt-4 text-sm uppercase tracking-[0.3em] text-saffron/90">
+          One word
+        </p>
 
         {!submitted ? (
           <form
@@ -243,7 +286,9 @@ function OneWordPrompt() {
           </form>
         ) : (
           <div className="mt-8 rounded-2xl border border-gold/30 bg-card px-8 py-6">
-            <p className="font-display text-2xl italic text-gradient-gold">"{word}"</p>
+            <p className="font-display text-2xl italic text-gradient-gold">
+              "{word}"
+            </p>
             <p className="mt-3 text-sm text-ivory/70">
               Thank you — tell us more in the comments on{" "}
               <a
@@ -277,13 +322,16 @@ function InstaCTA() {
         }}
       />
       <div className="relative mx-auto max-w-3xl px-6 text-center">
-        <p className="text-xs uppercase tracking-[0.4em] text-gold/80">Join the journey</p>
+        <p className="text-xs uppercase tracking-[0.4em] text-gold/80">
+          Join the journey
+        </p>
         <h2 className="mt-5 font-display text-4xl italic leading-tight text-ivory sm:text-6xl">
-          Every day, <span className="text-gradient-gold">one story</span> from 5,000 years of Bharat.
+          Every day, <span className="text-gradient-gold">one story</span> from
+          5,000 years of Bharat.
         </h2>
         <p className="mx-auto mt-7 max-w-xl text-lg text-ivory/75">
-          No lectures. No jargon. Just the stories that shaped a civilisation — told the way they deserve to
-          be.
+          No lectures. No jargon. Just the stories that shaped a civilisation —
+          told the way they deserve to be.
         </p>
 
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
