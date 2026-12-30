@@ -18,7 +18,8 @@ export const Route = createFileRoute("/wisdom")({
       { title: "Wisdom — Itihasayan" },
       {
         name: "description",
-        content: "Verses and sayings from the Mahabharata, the Bhagavad Gita, and the wisdom of Bharat.",
+        content:
+          "Verses and sayings from the Mahabharata, the Bhagavad Gita, and the wisdom of Bharat.",
       },
     ],
   }),
@@ -37,7 +38,9 @@ function WisdomPage() {
             title={
               <>
                 They said it thousands of years ago.{" "}
-                <span className="text-saffron not-italic italic">Still hits.</span>
+                <span className="text-saffron not-italic italic">
+                  Still hits.
+                </span>
               </>
             }
           />
@@ -60,7 +63,9 @@ function WisdomPage() {
                   <span className="absolute left-3 top-1 font-display text-7xl italic leading-none text-saffron/40">
                     &ldquo;
                   </span>
-                  <p className="relative font-display text-xl italic leading-snug">{q.text}</p>
+                  <p className="relative font-display text-xl italic leading-snug">
+                    {q.text}
+                  </p>
                 </blockquote>
                 <figcaption className="flex items-center gap-3 border-t border-gold/30 bg-card px-6 py-4 text-xs uppercase tracking-[0.3em] text-saffron">
                   <span className="h-px w-6 bg-saffron" />

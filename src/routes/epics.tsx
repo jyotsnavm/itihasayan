@@ -27,7 +27,8 @@ export const Route = createFileRoute("/epics")({
       { title: "Epics — Itihasayan" },
       {
         name: "description",
-        content: "Ramayana, Mahabharata and the legends of Bharat — explored one epic at a time.",
+        content:
+          "Ramayana, Mahabharata and the legends of Bharat — explored one epic at a time.",
       },
     ],
   }),
@@ -47,7 +48,9 @@ function EpicsPage() {
             eyebrow="The epics"
             title={
               <>
-                Three worlds. <span className="text-gradient-gold not-italic">Infinite</span> stories.
+                Three worlds.{" "}
+                <span className="text-gradient-gold not-italic">Infinite</span>{" "}
+                stories.
               </>
             }
           />
@@ -65,7 +68,10 @@ function EpicsPage() {
       </main>
       <Footer />
 
-      <Dialog open={!!selected} onOpenChange={(open) => !open && setSelected(null)}>
+      <Dialog
+        open={!!selected}
+        onOpenChange={(open) => !open && setSelected(null)}
+      >
         <DialogContent className="max-w-2xl border-0 bg-transparent p-0 shadow-none max-h-[90vh] overflow-hidden">
           {selected && <EpicStoryContent epic={selected} />}
         </DialogContent>
@@ -90,7 +96,9 @@ function EpicStoryContent({ epic }: { epic: DbEpic }) {
       <div className="relative shrink-0 px-8 pb-6 pt-10 sm:px-12">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-xs uppercase tracking-[0.4em] text-gold/70">{epic.tag}</p>
+            <p className="text-xs uppercase tracking-[0.4em] text-gold/70">
+              {epic.tag}
+            </p>
             <DialogTitle className="mt-2 font-display text-4xl italic leading-tight text-ivory sm:text-5xl">
               {epic.name}
             </DialogTitle>
@@ -113,18 +121,28 @@ function EpicStoryContent({ epic }: { epic: DbEpic }) {
       </div>
 
       {/* Scrollable story body */}
-      <div className="relative min-h-0 flex-1 overflow-y-auto px-8 pb-10 pt-6 sm:px-12
-                      [scrollbar-width:thin] [scrollbar-color:oklch(0.74_0.13_80/0.3)_transparent]">
+      <div
+        className="relative min-h-0 flex-1 overflow-y-auto px-8 pb-10 pt-6 sm:px-12
+                      [scrollbar-width:thin] [scrollbar-color:oklch(0.74_0.13_80/0.3)_transparent]"
+      >
         {epic.full_story ? (
           <div className="space-y-4">
-            {epic.full_story.split("\n\n").filter(Boolean).map((para, i) => (
-              <p key={i} className="font-display text-lg italic leading-relaxed text-ivory/85">
-                {para}
-              </p>
-            ))}
+            {epic.full_story
+              .split("\n\n")
+              .filter(Boolean)
+              .map((para, i) => (
+                <p
+                  key={i}
+                  className="font-display text-lg italic leading-relaxed text-ivory/85"
+                >
+                  {para}
+                </p>
+              ))}
           </div>
         ) : (
-          <p className="font-display text-lg italic text-ivory/25">Full story coming soon…</p>
+          <p className="font-display text-lg italic text-ivory/25">
+            Full story coming soon…
+          </p>
         )}
       </div>
     </div>

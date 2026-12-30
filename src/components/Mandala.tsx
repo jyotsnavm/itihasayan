@@ -26,7 +26,13 @@ export function Mandala({ className = "" }: { className?: string }) {
 export function Particles() {
   const [mounted, setMounted] = useState(false);
   const particlesRef = useRef<
-    { size: number; left: number; duration: number; delay: number; opacity: number }[]
+    {
+      size: number;
+      left: number;
+      duration: number;
+      delay: number;
+      opacity: number;
+    }[]
   >([]);
 
   useEffect(() => {
@@ -43,7 +49,10 @@ export function Particles() {
     setMounted(true);
   }, []);
 
-  if (!mounted) return <div className="pointer-events-none absolute inset-0 overflow-hidden" />;
+  if (!mounted)
+    return (
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" />
+    );
 
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden">

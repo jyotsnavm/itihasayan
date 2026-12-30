@@ -28,7 +28,11 @@ export function Nav() {
           <div className="ml-auto flex items-center gap-8">
             <nav className="hidden items-center gap-8 text-xs uppercase tracking-[0.2em] text-gold/80 md:flex">
               {NAV_LINKS.map(({ to, label }) => (
-                <Link key={to} to={to} className="inline-flex transition hover:text-saffron [&.active]:text-saffron">
+                <Link
+                  key={to}
+                  to={to}
+                  className="inline-flex transition hover:text-saffron [&.active]:text-saffron"
+                >
                   {label}
                 </Link>
               ))}

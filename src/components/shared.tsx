@@ -34,8 +34,14 @@ export function SectionHeading({
 }) {
   return (
     <div className={`text-center ${className}`}>
-      {eyebrow && <p className="mb-4 text-xs uppercase tracking-[0.35em] text-gold/80">{eyebrow}</p>}
-      <h2 className="font-display text-4xl italic leading-tight text-ivory sm:text-5xl md:text-6xl">{title}</h2>
+      {eyebrow && (
+        <p className="mb-4 text-xs uppercase tracking-[0.35em] text-gold/80">
+          {eyebrow}
+        </p>
+      )}
+      <h2 className="font-display text-4xl italic leading-tight text-ivory sm:text-5xl md:text-6xl">
+        {title}
+      </h2>
     </div>
   );
 }
@@ -59,9 +65,15 @@ export function EpicCard({
       <Pattern />
       <div className="relative">
         <div className="text-4xl">{epic.icon}</div>
-        <p className="mt-6 text-xs uppercase tracking-[0.3em] text-gold/80">{epic.tag}</p>
-        <h3 className="mt-2 font-display text-4xl italic text-ivory">{epic.name}</h3>
-        <p className="mt-6 text-base leading-relaxed text-ivory/75">{epic.body}</p>
+        <p className="mt-6 text-xs uppercase tracking-[0.3em] text-gold/80">
+          {epic.tag}
+        </p>
+        <h3 className="mt-2 font-display text-4xl italic text-ivory">
+          {epic.name}
+        </h3>
+        <p className="mt-6 text-base leading-relaxed text-ivory/75">
+          {epic.body}
+        </p>
         <p className="mt-6 text-xs uppercase tracking-[0.25em] text-saffron/90 transition group-hover:text-saffron">
           → Read more
         </p>

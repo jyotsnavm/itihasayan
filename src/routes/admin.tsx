@@ -20,16 +20,24 @@ function LoginForm({ onLogin }: { onLogin: (s: Session) => void }) {
     e.preventDefault();
     setError("");
     setLoading(true);
-    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    });
     setLoading(false);
-    if (error) { setError(error.message); return; }
+    if (error) {
+      setError(error.message);
+      return;
+    }
     if (data.session) onLogin(data.session);
   }
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="w-full max-w-sm rounded-xl border border-gold/20 bg-card p-8 shadow-card">
-        <h1 className="font-display text-2xl italic text-ivory">Itihasayan Admin</h1>
+        <h1 className="font-display text-2xl italic text-ivory">
+          Itihasayan Admin
+        </h1>
         <p className="mt-1 text-sm text-ivory/50">Sign in to manage content</p>
         <form className="mt-6 flex flex-col gap-4" onSubmit={handleSubmit}>
           <input
@@ -72,7 +80,9 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
   return (
     <div className="min-h-screen bg-background text-ivory">
       <header className="flex items-center justify-between border-b border-gold/10 px-6 py-4">
-        <span className="font-display text-lg italic text-gold">Itihasayan Admin</span>
+        <span className="font-display text-lg italic text-gold">
+          Itihasayan Admin
+        </span>
         <button
           onClick={onLogout}
           className="rounded-lg border border-gold/30 px-4 py-1.5 text-xs text-ivory/70 transition hover:border-gold hover:text-ivory"
@@ -109,7 +119,15 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
 // ─── Epics Tab ────────────────────────────────────────────────────────────────
 
 const PATTERN_OPTIONS = ["lotus", "chakra", "flame"] as const;
-const BLANK_EPIC = { slug: "", icon: "", name: "", tag: "", body: "", full_story: "", pattern: "lotus" as const };
+const BLANK_EPIC = {
+  slug: "",
+  icon: "",
+  name: "",
+  tag: "",
+  body: "",
+  full_story: "",
+  pattern: "lotus" as const,
+};
 
 function EpicsTab() {
   const [epics, setEpics] = useState<DbEpic[]>([]);
@@ -118,22 +136,31 @@ function EpicsTab() {
   const [error, setError] = useState("");
 
   async function load() {
-    const { data } = await supabase.from("epics").select("*").order("created_at");
+    const { data } = await supabase
+      .from("epics")
+      .select("*")
+      .order("created_at");
     setEpics(data ?? []);
   }
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    load();
+  }, []);
 
   async function save() {
     if (!editing) return;
-    setSaving(true); setError("");
+    setSaving(true);
+    setError("");
     const { id, created_at, ...fields } = editing as DbEpic;
     const op = id
       ? supabase.from("epics").update(fields).eq("id", id)
       : supabase.from("epics").insert(fields);
     const { error } = await op;
     setSaving(false);
-    if (error) { setError(error.message); return; }
+    if (error) {
+      setError(error.message);
+      return;
+    }
     setEditing(null);
     load();
   }
@@ -160,17 +187,32 @@ function EpicsTab() {
 
       <div className="space-y-3">
         {epics.map((e) => (
-          <div key={e.id} className="flex items-center justify-between rounded-lg border border-gold/10 bg-card px-4 py-3">
+          <div
+            key={e.id}
+            className="flex items-center justify-between rounded-lg border border-gold/10 bg-card px-4 py-3"
+          >
             <div className="flex items-center gap-3">
               <span className="text-2xl">{e.icon}</span>
               <div>
                 <p className="text-sm font-medium text-ivory">{e.name}</p>
-                <p className="text-xs text-ivory/40">{e.slug} · {e.pattern}</p>
+                <p className="text-xs text-ivory/40">
+                  {e.slug} · {e.pattern}
+                </p>
               </div>
             </div>
             <div className="flex gap-2">
-              <button onClick={() => setEditing(e)} className="rounded px-3 py-1 text-xs text-gold hover:bg-gold/10">Edit</button>
-              <button onClick={() => remove(e.id)} className="rounded px-3 py-1 text-xs text-red-400 hover:bg-red-400/10">Delete</button>
+              <button
+                onClick={() => setEditing(e)}
+                className="rounded px-3 py-1 text-xs text-gold hover:bg-gold/10"
+              >
+                Edit
+              </button>
+              <button
+                onClick={() => remove(e.id)}
+                className="rounded px-3 py-1 text-xs text-red-400 hover:bg-red-400/10"
+              >
+                Delete
+              </button>
             </div>
           </div>
         ))}
@@ -183,7 +225,10 @@ function EpicsTab() {
           error={error}
           onChange={setEditing}
           onSave={save}
-          onCancel={() => { setEditing(null); setError(""); }}
+          onCancel={() => {
+            setEditing(null);
+            setError("");
+          }}
         />
       )}
     </div>
@@ -191,7 +236,12 @@ function EpicsTab() {
 }
 
 function EpicForm({
-  value, saving, error, onChange, onSave, onCancel,
+  value,
+  saving,
+  error,
+  onChange,
+  onSave,
+  onCancel,
 }: {
   value: Partial<DbEpic>;
   saving: boolean;
@@ -200,8 +250,14 @@ function EpicForm({
   onSave: () => void;
   onCancel: () => void;
 }) {
-  const set = (k: keyof DbEpic) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
-    onChange({ ...value, [k]: e.target.value });
+  const set =
+    (k: keyof DbEpic) =>
+    (
+      e: React.ChangeEvent<
+        HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+      >,
+    ) =>
+      onChange({ ...value, [k]: e.target.value });
 
   return (
     <div className="rounded-xl border border-gold/20 bg-card p-6">
@@ -209,28 +265,78 @@ function EpicForm({
         {value.id ? "Edit epic" : "New epic"}
       </h3>
       <div className="grid gap-3 sm:grid-cols-2">
-        <Field label="Name"><input value={value.name ?? ""} onChange={set("name")} className={inputCls} /></Field>
-        <Field label="Slug (URL)"><input value={value.slug ?? ""} onChange={set("slug")} className={inputCls} /></Field>
-        <Field label="Icon (emoji)"><input value={value.icon ?? ""} onChange={set("icon")} className={inputCls} /></Field>
-        <Field label="Tag line"><input value={value.tag ?? ""} onChange={set("tag")} className={inputCls} /></Field>
+        <Field label="Name">
+          <input
+            value={value.name ?? ""}
+            onChange={set("name")}
+            className={inputCls}
+          />
+        </Field>
+        <Field label="Slug (URL)">
+          <input
+            value={value.slug ?? ""}
+            onChange={set("slug")}
+            className={inputCls}
+          />
+        </Field>
+        <Field label="Icon (emoji)">
+          <input
+            value={value.icon ?? ""}
+            onChange={set("icon")}
+            className={inputCls}
+          />
+        </Field>
+        <Field label="Tag line">
+          <input
+            value={value.tag ?? ""}
+            onChange={set("tag")}
+            className={inputCls}
+          />
+        </Field>
         <Field label="Pattern" className="sm:col-span-1">
-          <select value={value.pattern ?? "lotus"} onChange={set("pattern")} className={inputCls}>
-            {PATTERN_OPTIONS.map((p) => <option key={p} value={p}>{p}</option>)}
+          <select
+            value={value.pattern ?? "lotus"}
+            onChange={set("pattern")}
+            className={inputCls}
+          >
+            {PATTERN_OPTIONS.map((p) => (
+              <option key={p} value={p}>
+                {p}
+              </option>
+            ))}
           </select>
         </Field>
         <Field label="Teaser (shown on card)" className="sm:col-span-2">
-          <textarea rows={3} value={value.body ?? ""} onChange={set("body")} className={inputCls + " resize-none"} />
+          <textarea
+            rows={3}
+            value={value.body ?? ""}
+            onChange={set("body")}
+            className={inputCls + " resize-none"}
+          />
         </Field>
         <Field label="Full story (shown in popup)" className="sm:col-span-2">
-          <textarea rows={8} value={value.full_story ?? ""} onChange={set("full_story")} className={inputCls + " resize-none"} placeholder="Write the full story here. Your client can read this when they click 'Read more'." />
+          <textarea
+            rows={8}
+            value={value.full_story ?? ""}
+            onChange={set("full_story")}
+            className={inputCls + " resize-none"}
+            placeholder="Write the full story here. Your client can read this when they click 'Read more'."
+          />
         </Field>
       </div>
       {error && <p className="mt-3 text-xs text-red-400">{error}</p>}
       <div className="mt-4 flex gap-2">
-        <button onClick={onSave} disabled={saving} className="rounded-lg bg-gradient-gold px-5 py-2 text-xs font-semibold text-primary-foreground disabled:opacity-50">
+        <button
+          onClick={onSave}
+          disabled={saving}
+          className="rounded-lg bg-gradient-gold px-5 py-2 text-xs font-semibold text-primary-foreground disabled:opacity-50"
+        >
           {saving ? "Saving…" : "Save"}
         </button>
-        <button onClick={onCancel} className="rounded-lg border border-gold/20 px-5 py-2 text-xs text-ivory/70 hover:text-ivory">
+        <button
+          onClick={onCancel}
+          className="rounded-lg border border-gold/20 px-5 py-2 text-xs text-ivory/70 hover:text-ivory"
+        >
           Cancel
         </button>
       </div>
@@ -249,22 +355,31 @@ function WisdomTab() {
   const [error, setError] = useState("");
 
   async function load() {
-    const { data } = await supabase.from("wisdom_sayings").select("*").order("created_at");
+    const { data } = await supabase
+      .from("wisdom_sayings")
+      .select("*")
+      .order("created_at");
     setSayings(data ?? []);
   }
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    load();
+  }, []);
 
   async function save() {
     if (!editing) return;
-    setSaving(true); setError("");
+    setSaving(true);
+    setError("");
     const { id, created_at, ...fields } = editing as DbWisdomSaying;
     const op = id
       ? supabase.from("wisdom_sayings").update(fields).eq("id", id)
       : supabase.from("wisdom_sayings").insert(fields);
     const { error } = await op;
     setSaving(false);
-    if (error) { setError(error.message); return; }
+    if (error) {
+      setError(error.message);
+      return;
+    }
     setEditing(null);
     load();
   }
@@ -291,14 +406,27 @@ function WisdomTab() {
 
       <div className="space-y-3">
         {sayings.map((s) => (
-          <div key={s.id} className="flex items-start justify-between rounded-lg border border-gold/10 bg-card px-4 py-3">
+          <div
+            key={s.id}
+            className="flex items-start justify-between rounded-lg border border-gold/10 bg-card px-4 py-3"
+          >
             <div className="mr-4">
               <p className="text-sm italic text-ivory">"{s.text}"</p>
               <p className="mt-1 text-xs text-ivory/40">{s.source}</p>
             </div>
             <div className="flex shrink-0 gap-2">
-              <button onClick={() => setEditing(s)} className="rounded px-3 py-1 text-xs text-gold hover:bg-gold/10">Edit</button>
-              <button onClick={() => remove(s.id)} className="rounded px-3 py-1 text-xs text-red-400 hover:bg-red-400/10">Delete</button>
+              <button
+                onClick={() => setEditing(s)}
+                className="rounded px-3 py-1 text-xs text-gold hover:bg-gold/10"
+              >
+                Edit
+              </button>
+              <button
+                onClick={() => remove(s.id)}
+                className="rounded px-3 py-1 text-xs text-red-400 hover:bg-red-400/10"
+              >
+                Delete
+              </button>
             </div>
           </div>
         ))}
@@ -311,7 +439,10 @@ function WisdomTab() {
           error={error}
           onChange={setEditing}
           onSave={save}
-          onCancel={() => { setEditing(null); setError(""); }}
+          onCancel={() => {
+            setEditing(null);
+            setError("");
+          }}
         />
       )}
     </div>
@@ -319,7 +450,12 @@ function WisdomTab() {
 }
 
 function WisdomForm({
-  value, saving, error, onChange, onSave, onCancel,
+  value,
+  saving,
+  error,
+  onChange,
+  onSave,
+  onCancel,
 }: {
   value: Partial<DbWisdomSaying>;
   saving: boolean;
@@ -328,8 +464,10 @@ function WisdomForm({
   onSave: () => void;
   onCancel: () => void;
 }) {
-  const set = (k: keyof DbWisdomSaying) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
-    onChange({ ...value, [k]: e.target.value });
+  const set =
+    (k: keyof DbWisdomSaying) =>
+    (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+      onChange({ ...value, [k]: e.target.value });
 
   return (
     <div className="rounded-xl border border-gold/20 bg-card p-6">
@@ -338,18 +476,34 @@ function WisdomForm({
       </h3>
       <div className="grid gap-3">
         <Field label="Text">
-          <textarea rows={3} value={value.text ?? ""} onChange={set("text")} className={inputCls + " resize-none"} />
+          <textarea
+            rows={3}
+            value={value.text ?? ""}
+            onChange={set("text")}
+            className={inputCls + " resize-none"}
+          />
         </Field>
         <Field label="Source (e.g. Bhagavad Gita · 2.47)">
-          <input value={value.source ?? ""} onChange={set("source")} className={inputCls} />
+          <input
+            value={value.source ?? ""}
+            onChange={set("source")}
+            className={inputCls}
+          />
         </Field>
       </div>
       {error && <p className="mt-3 text-xs text-red-400">{error}</p>}
       <div className="mt-4 flex gap-2">
-        <button onClick={onSave} disabled={saving} className="rounded-lg bg-gradient-gold px-5 py-2 text-xs font-semibold text-primary-foreground disabled:opacity-50">
+        <button
+          onClick={onSave}
+          disabled={saving}
+          className="rounded-lg bg-gradient-gold px-5 py-2 text-xs font-semibold text-primary-foreground disabled:opacity-50"
+        >
           {saving ? "Saving…" : "Save"}
         </button>
-        <button onClick={onCancel} className="rounded-lg border border-gold/20 px-5 py-2 text-xs text-ivory/70 hover:text-ivory">
+        <button
+          onClick={onCancel}
+          className="rounded-lg border border-gold/20 px-5 py-2 text-xs text-ivory/70 hover:text-ivory"
+        >
           Cancel
         </button>
       </div>
@@ -362,7 +516,15 @@ function WisdomForm({
 const inputCls =
   "w-full rounded-lg border border-gold/20 bg-background px-3 py-2 text-sm text-ivory placeholder:text-ivory/30 focus:border-gold focus:outline-none";
 
-function Field({ label, children, className = "" }: { label: string; children: React.ReactNode; className?: string }) {
+function Field({
+  label,
+  children,
+  className = "",
+}: {
+  label: string;
+  children: React.ReactNode;
+  className?: string;
+}) {
   return (
     <label className={`flex flex-col gap-1 ${className}`}>
       <span className="text-xs text-ivory/50">{label}</span>
@@ -382,7 +544,9 @@ function AdminPage() {
       setSession(data.session);
       setLoading(false);
     });
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
     return () => subscription.unsubscribe();
   }, []);
 
@@ -391,11 +555,12 @@ function AdminPage() {
     setSession(null);
   }
 
-  if (loading) return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <p className="text-ivory/40 text-sm">Loading…</p>
-    </div>
-  );
+  if (loading)
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-background">
+        <p className="text-ivory/40 text-sm">Loading…</p>
+      </div>
+    );
 
   if (!session) return <LoginForm onLogin={setSession} />;
   return <Dashboard onLogout={logout} />;
